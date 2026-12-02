@@ -1,7 +1,7 @@
 ---
 title: Circumstance Is Never What Fixes Your Fate
 date: 2026-12-02
-author: Marilyn vos Savant & Abraham Lincoln
+author: Marilyn vos Savant & Abraham Lincoln (attributed)
 quotes:
   - text: Being defeated is often a temporary condition. Giving up is what makes it permanent.
     author: Marilyn vos Savant

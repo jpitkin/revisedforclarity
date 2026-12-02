@@ -1,5 +1,5 @@
 /* Theme: soil — parchment, soil brown, muted green.
-   Copy this file under a new name to make another theme, then set `theme:` on a page. */
+   Not the default. To use it on a page, set `theme: soil` at the top of that page. */
 :root {
   --paper: #f5efe3;
   --ink: #2a2520;

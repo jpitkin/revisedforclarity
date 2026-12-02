@@ -1,7 +1,7 @@
 ---
 title: The Life You Want Is Not a Summit
 date: 2026-12-02
-author: Zig Ziglar & Socrates
+author: Zig Ziglar & Socrates (attributed)
 quotes:
   - text: People often say that motivation doesn’t last. Well, neither does bathing — that’s why we recommend it daily.
     author: Zig Ziglar

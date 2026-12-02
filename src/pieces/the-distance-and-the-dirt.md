@@ -5,7 +5,6 @@ opening: What would it take to find out whether the ground under you is worth wo
 quote: The foolish man seeks happiness in the distance; the wise grows it under his feet.
 author: James Oppenheim
 about: American poet and novelist who founded the literary magazine <cite>The Seven Arts</cite>
-theme: soil
 ---
 
 This line assumes the ground under your feet is worth working.

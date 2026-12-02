@@ -33,7 +33,7 @@ Change the file and save it to GitHub. The address stays the same. Optionally ad
 ## Design a page your own way
 
 - `css:` at the top of a piece adds styles for that page only.
-- `theme: name` uses `src/styles/name.css` (copy `soil.css` to start a new one).
+- `theme: name` uses `src/styles/name.css` (copy `book.css`, the default, to start a new one).
 - A fully hand-built page: put an `.html` file in `src/pieces/` with `layout: false` at the top.
 
 ## Permanent addresses

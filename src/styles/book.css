@@ -1,0 +1,12 @@
+/* Theme: book — black ink on white paper, the site default.
+   Every color here meets high contrast on white. */
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #2b2b2b;
+  --soil: #111111;
+  --sprout: #111111;
+  --rule: #c8c8c8;
+  /* System fonts only: nothing to download, nothing that can disappear later. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
