@@ -22,6 +22,17 @@ layout: base.njk
   </blockquote>
   {%- endif %}
 
+  {%- if quotes %}
+  <div class="pair">
+    {%- for q in quotes %}
+    <blockquote>
+      <p>&ldquo;{{ q.text | trim }}&rdquo;</p>
+      <footer>{{ q.author }}{% if q.note %}<span class="source">{{ q.note | safe }}</span>{% endif %}</footer>
+    </blockquote>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
   <article>
 {{ content | safe }}
   </article>

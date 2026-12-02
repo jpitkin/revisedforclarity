@@ -156,6 +156,37 @@ blockquote .source {
   }
 }
 
+/* Two quotes side by side, for pieces that read one quote against another */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(54rem, calc(100vw - 2.8rem));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 0 2.2rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.pair blockquote { border: 0; margin: 0; padding: 1.6rem 1.8rem 1.4rem; }
+.pair blockquote + blockquote { border-left: 1px solid var(--rule); }
+.pair blockquote p { font-size: clamp(1.25rem, 3.2vw, 1.45rem); }
+@media (max-width: 700px) {
+  .pair { display: block; width: auto; left: 0; transform: none; }
+  .pair blockquote { padding: 1.4rem 0 1.2rem; }
+  .pair blockquote + blockquote { border-left: 0; border-top: 1px solid var(--rule); }
+}
+
+/* Section headings inside an essay */
+article > h2 {
+  margin: 2.2rem 0 .8rem;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sprout);
+}
+
 /* Nine-square layout: the quote in the center, eight readings around it.
    On phones the quote comes first, then the squares in reading order. */
 .grid9 {
