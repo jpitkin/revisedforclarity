@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+<main>
+  <h1>{{ title }}</h1>
+
+  {%- if opening %}
+  <p class="opening">{{ opening }}</p>
+  {%- endif %}
+
+  {%- if quote %}
+  <blockquote>
+    <p>&ldquo;{{ quote }}&rdquo;</p>
+    <footer>{{ author }}
+      {%- if about %}
+      <span class="about">{{ about | safe }}</span>
+      {%- endif %}
+    </footer>
+  </blockquote>
+  {%- endif %}
+
+  <article>
+{{ content | safe }}
+  </article>
+</main>

@@ -1,0 +1,135 @@
+/* Shared structure for every page. Colors and fonts come from the theme file. */
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.4rem 2rem;
+}
+
+a { color: var(--soil); }
+
+h1 {
+  margin: 0 0 .9rem;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: .01em;
+  text-align: center;
+  color: var(--soil);
+}
+
+.opening {
+  margin: 0 auto 2.2rem;
+  max-width: 28rem;
+  font-style: italic;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+blockquote {
+  margin: 0 0 2.2rem;
+  padding: 1.6rem 0 1.4rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+blockquote p {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.2vw, 1.65rem);
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+blockquote footer {
+  margin-top: .9rem;
+  font-size: .95rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sprout);
+}
+
+blockquote .about {
+  display: block;
+  margin-top: .35rem;
+  font-size: .88rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--muted);
+}
+
+article p { margin: 0 0 1.1rem; }
+
+/* Named paragraph styles, used in Markdown as {.turn} or {.closing} */
+.turn {
+  margin: 2rem auto 1.6rem;
+  max-width: 30rem;
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--soil);
+}
+
+.turn::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  margin: 0 auto 1.6rem;
+  border-top: 1px solid var(--sprout);
+}
+
+article p.closing { text-align: center; font-size: 1.15rem; }
+
+/* Home page list */
+.home h1 { margin-bottom: .4rem; }
+.home .tagline { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2.6rem; }
+.pieces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pieces li { padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.pieces a { font-size: 1.3rem; text-decoration: none; }
+.pieces a:hover { text-decoration: underline; }
+.pieces .q { display: block; margin-top: .2rem; font-style: italic; color: var(--muted); font-size: 1rem; }
+
+/* Below the piece: citation, and the one place an ad may ever go */
+.colophon {
+  max-width: 36rem;
+  margin: 3rem auto 0;
+  padding: 1.4rem 1.4rem 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+.colophon a { color: inherit; }
+.colophon p { margin: 0 0 .6rem; }
+
+.ad-slot:empty { display: none; }
+.ad-slot { margin: 0 auto 3rem; max-width: 36rem; }
+
+@media (max-width: 480px) {
+  main { padding-top: 2.4rem; }
+  body { font-size: 1.07rem; }
+}
+
+@media print {
+  html, body { background: #fff; }
+  main { padding-top: 0; }
+  .ad-slot { display: none; }
+}

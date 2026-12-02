@@ -1,0 +1,3 @@
+# Redirects for renamed or moved pages. One per line:
+#   /old-address/   /new-address/   301
+# Never delete a line here; old links depend on it.

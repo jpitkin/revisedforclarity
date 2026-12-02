@@ -1,0 +1,51 @@
+{%- set pageTitle = title if title else site.name -%}
+{%- set pageDescription = description or opening or site.description -%}
+{%- set pageUrl = site.url + page.url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}{% if title %} · {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ pageDescription }}">
+<meta name="author" content="{{ site.author }}">
+<link rel="canonical" href="{{ pageUrl }}">
+
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ 'article' if quote else 'website' }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:url" content="{{ pageUrl }}">
+{%- if image %}
+<meta property="og:image" content="{{ site.url }}{{ image }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/{{ theme or 'soil' }}.css">
+{%- if css %}
+<style>
+{{ css | safe }}
+</style>
+{%- endif %}
+</head>
+<body class="{{ bodyClass }}">
+{{ content | safe }}
+
+<footer class="colophon">
+  {%- if quote %}
+  <p class="cite">{{ site.author }}, &ldquo;{{ title }},&rdquo; <cite>{{ site.name }}</cite>, {{ date | monthYear }}.<br>
+  <a href="{{ pageUrl }}">{{ pageUrl | replace("https://", "") }}</a></p>
+  {%- if revised %}<p>Revised {{ revised | monthYear }}.</p>{% endif %}
+  <p><a href="/">{{ site.name }}</a> &middot; &copy; {{ date | year }} {{ site.author }}</p>
+  {%- else %}
+  <p>&copy; {{ site.author }}</p>
+  {%- endif %}
+</footer>
+
+<!-- The only ad position. It stays hidden while empty. -->
+<div class="ad-slot">{% if ad %}{{ ad | safe }}{% endif %}</div>
+</body>
+</html>

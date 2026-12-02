@@ -1,0 +1,52 @@
+# Revised for Clarity
+
+Source for [revisedforclarity.com](https://revisedforclarity.com). Built with Eleventy, hosted on Cloudflare Pages. Every change saved to GitHub is published automatically in about a minute.
+
+## Add a piece
+
+Create a file in `src/pieces/`. The file name becomes the permanent address:
+`src/pieces/each-day-is-different.md` → `revisedforclarity.com/each-day-is-different/`
+
+```
+---
+title: Each Day Is Different
+date: 2027-01-15
+opening: The question at the top of the page.
+quote: The quote itself, without quotation marks.
+author: Paulo Coelho
+about: One line about the author (optional)
+theme: soil
+---
+
+Body paragraphs in plain text, separated by a blank line.
+
+A paragraph can take a named style by ending it with a label on the next line:
+{.turn}
+```
+
+Named styles: `{.turn}` (centered italic with a short rule above), `{.closing}` (centered final question).
+
+## Edit a piece
+
+Change the file and save it to GitHub. The address stays the same. Optionally add `revised: 2027-03-01` at the top to show a "Revised" line.
+
+## Design a page your own way
+
+- `css:` at the top of a piece adds styles for that page only.
+- `theme: name` uses `src/styles/name.css` (copy `soil.css` to start a new one).
+- A fully hand-built page: put an `.html` file in `src/pieces/` with `layout: false` at the top.
+
+## Permanent addresses
+
+`published-urls.txt` lists every address ever published. The build fails if any of them would stop working, so a mistake never reaches the live site. After adding pages, run `npm run build` then `npm run register`.
+
+**Never rename a piece's file.** If you must, add a line to `src/_redirects`:
+`/old-name/   /new-name/   301`
+
+## Run it on your computer
+
+```
+npm install
+npm start        # preview at http://localhost:8080
+npm run build    # build and check addresses
+```

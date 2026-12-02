@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /
+bodyClass: home
+---
+<main>
+  <h1>{{ site.name }}</h1>
+  <p class="tagline">{{ site.description }}</p>
+  <ul class="pieces">
+    {%- for piece in collections.pieces %}
+    <li><a href="{{ piece.url }}">{{ piece.data.title }}</a>
+      {%- if piece.data.opening %}<span class="q">{{ piece.data.opening }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</main>

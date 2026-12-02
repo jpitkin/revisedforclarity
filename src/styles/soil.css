@@ -1,0 +1,12 @@
+/* Theme: soil — parchment, soil brown, muted green.
+   Copy this file under a new name to make another theme, then set `theme:` on a page. */
+:root {
+  --paper: #f5efe3;
+  --ink: #2a2520;
+  --muted: #6e6357;
+  --soil: #7a5636;
+  --sprout: #5d6b3b;
+  --rule: #d9ccb6;
+  /* System fonts only: nothing to download, nothing that can disappear later. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}

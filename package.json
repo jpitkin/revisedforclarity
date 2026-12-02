@@ -1,0 +1,15 @@
+{
+  "name": "revisedforclarity",
+  "private": true,
+  "type": "module",
+  "description": "Revised for Clarity — revisedforclarity.com",
+  "scripts": {
+    "build": "eleventy && node scripts/check-urls.js",
+    "start": "eleventy --serve",
+    "register": "node scripts/check-urls.js --register"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "markdown-it-attrs": "^4.3.1"
+  }
+}
