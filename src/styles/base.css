@@ -56,6 +56,8 @@ blockquote p {
   color: var(--ink);
 }
 
+blockquote.long p { font-size: clamp(1.15rem, 3.4vw, 1.3rem); line-height: 1.5; }
+
 blockquote footer {
   margin-top: .9rem;
   font-size: .95rem;
@@ -96,6 +98,86 @@ article p { margin: 0 0 1.1rem; }
 }
 
 article p.closing { text-align: center; font-size: 1.15rem; }
+
+blockquote .source {
+  display: block;
+  margin-top: .25rem;
+  font-size: .9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Small editorial notes inside a paragraph */
+.note { font-size: .88em; color: var(--muted); }
+
+/* Two-column "case for / case against" layout.
+   Breaks out wider than the text column on large screens; stacks on phones. */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: min(60rem, calc(100vw - 2.8rem));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 2.2rem 0 1rem;
+  padding: 1.8rem 0 .6rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.columns > section { padding-right: 1.9rem; }
+.columns > section + section { border-left: 1px solid var(--rule); padding: 0 0 0 1.9rem; }
+.columns h2 {
+  margin: 0 0 1rem;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sprout);
+}
+.columns p { margin: 0 0 1.1rem; }
+
+@media (max-width: 760px) {
+  .columns {
+    display: block;
+    width: auto;
+    left: 0;
+    transform: none;
+  }
+  .columns > section { padding-right: 0; }
+  .columns > section + section {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.6rem;
+    margin-top: .6rem;
+  }
+}
+
+/* Action-plan checklist, used in Markdown as a list followed by {.checklist} */
+ul.checklist { list-style: none; padding: 0; margin: 0 0 1.4rem; }
+ul.checklist li { position: relative; padding-left: 1.9rem; margin: 0 0 .7rem; }
+ul.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .35em;
+  width: .95em;
+  height: .95em;
+  border: 1.5px solid var(--sprout);
+  border-radius: 2px;
+}
+article h2.plan {
+  margin: 2.4rem 0 1rem;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sprout);
+  text-align: center;
+}
 
 /* Home page list */
 .home h1 { margin-bottom: .4rem; }

@@ -9,9 +9,12 @@ layout: base.njk
   {%- endif %}
 
   {%- if quote %}
-  <blockquote>
-    <p>&ldquo;{{ quote }}&rdquo;</p>
+  <blockquote{% if quote | length > 220 %} class="long"{% endif %}>
+    <p>{% if not noQuoteMarks %}&ldquo;{% endif %}{{ quote | trim | escape | replace("\n", "<br>") | safe }}{% if not noQuoteMarks %}&rdquo;{% endif %}</p>
     <footer>{{ author }}
+      {%- if source %}
+      <span class="source">{{ source | safe }}</span>
+      {%- endif %}
       {%- if about %}
       <span class="about">{{ about | safe }}</span>
       {%- endif %}
