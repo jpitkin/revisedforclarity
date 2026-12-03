@@ -1,6 +1,8 @@
 ---
 title: The Distance and the Dirt
 date: 2026-12-02
+subtitle: >-
+  Happiness is grown, not found
 opening: What would it take to find out whether the ground under you is worth working?
 quote: The foolish man seeks happiness in the distance; the wise grows it under his feet.
 author: James Oppenheim

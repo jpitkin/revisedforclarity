@@ -1,6 +1,8 @@
 ---
 title: The Creation of Something New
 date: 2026-12-02
+subtitle: >-
+  Play begins new things; work finishes them
 quote: The creation of something new is not accomplished by the intellect but by the play instinct.
 author: Carl Jung
 source: >-

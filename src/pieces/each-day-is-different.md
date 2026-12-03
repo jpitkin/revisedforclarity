@@ -1,6 +1,8 @@
 ---
 title: Each Day Is Different
 date: 2026-12-02
+subtitle: >-
+  Noticing what’s new is a gift, not an obligation
 quote: You can become blind by seeing each day as a similar one. Each day is a different one, each day brings a miracle of its own.
 author: Paulo Coelho
 about: Paulo Coelho is the Brazilian novelist behind <cite>The Alchemist</cite>, and this line comes from his collected reflections on paying attention to ordinary life.

@@ -1,6 +1,8 @@
 ---
 title: The Season Cannot Be Rushed
 date: 2026-12-02
+subtitle: >-
+  Some hardships refine you; others only wear you down
 quote: >-
   Paul observed, ‘Now no chastening for the present seemeth to be joyous, but grievous: nevertheless afterward it yieldeth the peaceable fruit of righteousness’ (Heb. 12:11). Such ‘peaceable fruit’ comes only in the appointed season thereof, after the blossoms and the buds. Otherwise, if certain mortal experiences were cut short, it would be like pulling up a flower to see how the roots are doing. Put another way, too many anxious openings of the oven door, and the cake falls instead of rising. Moreover, enforced change usually does not last, while productive enduring can ingrain permanent change (see Alma 32:13–16).
 author: Neal A. Maxwell

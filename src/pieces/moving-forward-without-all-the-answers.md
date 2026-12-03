@@ -1,6 +1,8 @@
 ---
 title: Moving Forward Without All the Answers
 date: 2026-12-02
+subtitle: >-
+  Telling the guided step from the hurried one
 quote: A key component of trusting in the Lord is moving forward, believing He will guide us even when we don’t have all the answers.
 author: Rebecca L. Craven
 about: Rebecca L. Craven, second counselor in the Young Women general presidency, spoke these words in her April 2022 general conference address on doing what matters most.

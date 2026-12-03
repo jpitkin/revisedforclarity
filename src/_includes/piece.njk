@@ -3,6 +3,9 @@ layout: base.njk
 ---
 <main>
   <h1>{{ title }}</h1>
+  {%- if subtitle %}
+  <p class="subtitle">{{ subtitle }}</p>
+  {%- endif %}
 
   {%- if opening %}
   <p class="opening">{{ opening }}</p>

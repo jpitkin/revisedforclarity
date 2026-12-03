@@ -1,6 +1,8 @@
 ---
 title: Promise in the Ashes
 date: 2026-12-02
+subtitle: >-
+  Beauty from suffering, and company while you wait
 quote: >-
   I give you my absolute assurance, the Savior knows you and loves you. Reach out to Him. He is your comfort and strength; He will send His angels to bear you up. When will your pain be gone, your grief subdued, the unwanted memories forgotten? I do not know. But this I do know: He has the power to bring beauty from the ashes of your suffering.
 author: Neil L. Andersen

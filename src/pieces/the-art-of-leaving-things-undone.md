@@ -1,6 +1,8 @@
 ---
 title: The Art of Leaving Things Undone
 date: 2026-12-02
+subtitle: >-
+  Sorting the essential from the rest is the harder part
 quote: Besides the noble art of getting things done, there is the noble art of leaving things undone. The wisdom of life consists in the elimination of non-essentials.
 author: Lin Yutang
 source: >-

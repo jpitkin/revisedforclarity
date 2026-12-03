@@ -32,6 +32,15 @@ h1 {
   color: var(--soil);
 }
 
+.subtitle {
+  margin: -.3rem auto 1.6rem;
+  max-width: 30rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+
 .opening {
   margin: 0 auto 2.2rem;
   max-width: 28rem;
@@ -255,21 +264,13 @@ article h2.plan {
 
 /* Home page list */
 .home main { max-width: 44rem; }
-.home h1 { margin-bottom: .4rem; }
-.home .tagline { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+.home main { max-width: 40rem; }
+.home h1 { margin-bottom: 2rem; }
 .pieces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.pieces li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0 1.2rem;
-  padding: .5rem 0;
-  border-bottom: 1px solid var(--rule);
-}
+.pieces li { padding: .55rem 0 .6rem; border-bottom: 1px solid var(--rule); }
 .pieces a { font-size: 1.1rem; color: var(--ink); text-decoration: none; }
 .pieces a:hover { text-decoration: underline; }
-.pieces .q { font-style: italic; color: var(--muted); font-size: .95rem; text-align: right; margin-left: auto; }
+.pieces .sub { display: block; font-style: italic; color: var(--muted); font-size: .92rem; line-height: 1.4; margin-top: .1rem; }
 
 /* Below the piece: citation, and the one place an ad may ever go */
 .colophon {

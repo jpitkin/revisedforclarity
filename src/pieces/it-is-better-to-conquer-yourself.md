@@ -1,6 +1,8 @@
 ---
 title: It Is Better to Conquer Yourself
 date: 2026-12-02
+subtitle: >-
+  A victory kept only by the discipline that won it
 quote: |-
   It is better to conquer yourself than to win a thousand battles.
   Then the victory is yours.

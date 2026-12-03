@@ -1,6 +1,8 @@
 ---
 title: When You Follow Your Bliss
 date: 2026-12-02
+subtitle: >-
+  Devotion opens doors, though never all of them
 quote: When you follow your bliss, doors will open for you that wouldn’t have opened for anyone else.
 author: Joseph Campbell
 about: >-

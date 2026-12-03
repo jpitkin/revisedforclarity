@@ -1,6 +1,8 @@
 ---
 title: Because He Has a Song
 date: 2026-12-02
+subtitle: >-
+  When what you long to give isn’t what’s needed
 quote: A bird does not sing because he has an answer. He sings because he has a song.
 author: Joan Walsh Anglund
 about: Anglund published this line in her 1967 poetry collection <cite>A Cup of Sun</cite>.

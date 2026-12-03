@@ -1,6 +1,8 @@
 ---
 title: A Mistake Indeed
 date: 2026-12-02
+subtitle: >-
+  The fault that counts is the one left standing
 author: Confucius
 description: “To make a mistake and not correct it is to make a mistake indeed.” — Confucius, Analects 15.30
 ---

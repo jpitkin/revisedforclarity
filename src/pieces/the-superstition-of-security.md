@@ -1,6 +1,8 @@
 ---
 title: The Superstition of Security
 date: 2026-12-02
+subtitle: >-
+  Chasing security can cost the life you’re protecting
 opening: Do you need to feel sure about the future before you let yourself act?
 quote: >-
   Security is mostly a superstition. It does not exist in nature, nor do the children of men as a whole experience it. Avoiding danger is no safer in the long run than outright exposure. Life is either a daring adventure, or nothing.

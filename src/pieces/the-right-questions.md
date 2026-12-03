@@ -1,6 +1,8 @@
 ---
 title: The Right Questions
 date: 2026-12-02
+subtitle: >-
+  Every wrong question teaches you the right one
 quote: The wise man doesn’t give the right answers, he poses the right questions.
 author: Claude Lévi-Strauss
 about: Claude Lévi-Strauss was the French anthropologist who founded structural anthropology. This line circulates widely under his name as a maxim on wisdom and inquiry.

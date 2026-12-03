@@ -1,6 +1,8 @@
 ---
 title: The Only Fire That Can Warm You Is the One Burning Now
 date: 2026-12-02
+subtitle: >-
+  Living in today instead of yesterday or tomorrow
 opening: Have you ever spent a good day mostly somewhere else — in regret, or anticipation — instead of in it?
 quote: |-
   Yesterday is ashes.

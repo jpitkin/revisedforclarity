@@ -1,6 +1,8 @@
 ---
 title: Endure It Well
 date: 2026-12-02
+subtitle: >-
+  Hard times pass; who you are through them remains
 opening: Do you fall apart when times get hard?
 noQuoteMarks: true
 quote: |-

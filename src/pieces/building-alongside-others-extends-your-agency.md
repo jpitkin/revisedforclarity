@@ -1,6 +1,8 @@
 ---
 title: Building Alongside Others Extends Your Agency
 date: 2026-12-02
+subtitle: >-
+  Why the architect of a life doesn’t build alone
 author: Bertrand Russell & Appius Claudius
 quotes:
   - text: The only thing that will redeem mankind is cooperation.

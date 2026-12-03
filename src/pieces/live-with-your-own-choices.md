@@ -1,6 +1,8 @@
 ---
 title: Live With Your Own Choices
 date: 2026-12-02
+subtitle: >-
+  Owning a decision without forgetting who else bears it
 quote: Since you are the one who has to live with your choices, be sure they are your own.
 author: Alan Cohen
 source: >-

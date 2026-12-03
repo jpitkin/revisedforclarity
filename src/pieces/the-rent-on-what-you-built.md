@@ -1,6 +1,8 @@
 ---
 title: The Rent on What You Built
 date: 2026-12-02
+subtitle: >-
+  Success is kept by the effort that earned it
 opening: Do you expect to stay good at something you no longer practice?
 quote: Success is not owned, it is rented - and that rent is due everyday.
 author: Rory Vaden

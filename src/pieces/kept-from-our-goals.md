@@ -1,6 +1,8 @@
 ---
 title: Kept From Our Goals
 date: 2026-12-02
+subtitle: >-
+  How easier, nearer goals pull us off course
 quote: We are kept from our goals not by obstacles but by a clear path to lesser goals.
 author: Robert Brault
 about: Robert Brault is an American writer known for aphorisms he has published online and in collections of his own short observations.

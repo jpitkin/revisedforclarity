@@ -1,6 +1,8 @@
 ---
 title: The Light of a Single Candle
 date: 2026-12-02
+subtitle: >-
+  One flame endures, but the dark needs many
 quote: All the darkness of the world cannot extinguish the light of a single candle, yet one candle can illuminate all the darkness.
 author: Hasidic proverb
 about: This line surfaces most often around Hanukkah, the Jewish festival of lights, when a lamp is kindled on each of eight nights.

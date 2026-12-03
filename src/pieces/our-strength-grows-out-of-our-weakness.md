@@ -1,6 +1,8 @@
 ---
 title: Our Strength Grows Out of Our Weakness
 date: 2026-12-02
+subtitle: >-
+  Weakness builds strength only when you work on it
 quote: Our strength grows out of our weakness.
 author: Ralph Waldo Emerson
 about: Emerson wrote this in “Compensation,” an 1841 essay arguing that every apparent loss in life carries a corresponding gain.

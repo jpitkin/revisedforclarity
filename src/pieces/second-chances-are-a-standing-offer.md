@@ -1,6 +1,8 @@
 ---
 title: Second Chances Are a Standing Offer
 date: 2026-12-02
+subtitle: >-
+  Mistakes don’t disqualify you; quitting can
 opening: Do you see a series of mistakes as proof you should quit?
 quote: >-
   Mistakes are a fact of life. Learning to skillfully play the piano is essentially impossible without making thousands of mistakes — maybe even a million. To learn a foreign language, one must face the embarrassment of making thousands of mistakes — maybe even a million. Even the world’s greatest athletes never stop making mistakes. ‘Success,’ it has been said, ‘isn’t the absence of failure, but going from failure to failure without any loss of enthusiasm.’

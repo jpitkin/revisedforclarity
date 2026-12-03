@@ -1,6 +1,8 @@
 ---
 title: Give Me a Lever Long Enough
 date: 2026-12-02
+subtitle: >-
+  Not more strength, but the right place to push
 quote: Give me a lever long enough and a place to stand, and I will move the earth.
 author: Archimedes
 about: Archimedes said this to King Hiero of Syracuse, illustrating the principle of the lever and fulcrum. The biographer Plutarch recorded the line four centuries later, the best-known claim for the power of a simple machine.

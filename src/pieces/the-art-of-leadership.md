@@ -1,6 +1,8 @@
 ---
 title: The Art of Leadership
 date: 2026-12-02
+subtitle: >-
+  Getting people to want what is worth doing
 quote: Leadership is the art of getting someone else to do something you want done because he wants to do it.
 author: Dwight D. Eisenhower
 source: >-

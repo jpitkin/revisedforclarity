@@ -1,6 +1,8 @@
 ---
 title: The Answer That Isn’t Finished Yet
 date: 2026-12-02
+subtitle: >-
+  Who you are takes shape as you act
 opening: Do you wait to feel sure of yourself before you begin something?
 quote: At the center of your being you have the answer; you know who you are and you know what you want.
 author: Lao Tzu

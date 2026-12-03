@@ -1,6 +1,8 @@
 ---
 title: Strength Comes in the Opening of the Hand
 date: 2026-12-02
+subtitle: >-
+  Letting go can take more strength than holding on
 quote: Strength comes, not in the grip, but the opening of the hand.
 author: Steven Bruce
 source: >-

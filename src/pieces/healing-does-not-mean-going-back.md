@@ -1,6 +1,8 @@
 ---
 title: Healing Does Not Mean Going Back
 date: 2026-12-02
+subtitle: >-
+  Letting a loss move you toward God
 quote: Healing does not mean going back to the way things were before, but rather allowing what is now to move us closer to God.
 author: Ram Dass
 about: Ram Dass was an American spiritual teacher who wrote these words in <cite>Still Here</cite>, his book on aging, illness, and dying.

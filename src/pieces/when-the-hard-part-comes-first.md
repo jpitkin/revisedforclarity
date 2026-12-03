@@ -1,6 +1,8 @@
 ---
 title: When the Hard Part Comes First
 date: 2026-12-02
+subtitle: >-
+  Difficulty alone is not a sign you chose wrong
 opening: When something feels difficult, do you assume you’ve chosen wrong?
 quote: Just because it feels difficult doesn’t mean you’re on the wrong path. Some of the most important chapters of your life will require you to keep going before you see why.
 author: Unknown

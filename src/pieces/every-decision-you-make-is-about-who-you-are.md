@@ -1,6 +1,8 @@
 ---
 title: Every Decision You Make Is About Who You Are
 date: 2026-12-02
+subtitle: >-
+  Each choice declares the person you mean to be
 quote: >-
   Every decision you make - every decision - is not a decision about what to do.  It’s a decision about Who You Are.  When you see this, when you understand it, everything changes.  You begin to see life in a new way.  All events, occurrences, and situations turn into opportunities to do what you came here to do.
 author: Neale Donald Walsch

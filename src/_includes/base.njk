@@ -1,5 +1,5 @@
 {%- set pageTitle = title if title else site.name -%}
-{%- set pageDescription = description or opening or site.description -%}
+{%- set pageDescription = subtitle or description or opening or site.description -%}
 {%- set pageUrl = site.url + page.url -%}
 <!DOCTYPE html>
 <html lang="en">

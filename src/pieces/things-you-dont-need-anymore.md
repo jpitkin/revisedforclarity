@@ -1,6 +1,8 @@
 ---
 title: Things You Don’t Need Anymore
 date: 2026-12-02
+subtitle: >-
+  What fades on its own, and what you must release
 quote: It’s easy to forget things you don’t need anymore.
 author: Haruki Murakami
 source: >-

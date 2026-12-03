@@ -1,6 +1,8 @@
 ---
 title: What Sort of Person You Are Becoming
 date: 2026-12-02
+subtitle: >-
+  Becoming someone new means facing the past honestly
 quote: What matters most is what sort of person you are becoming. Wise individuals care only about whom they are today and who they can be tomorrow.
 author: Epictetus (attributed)
 about: This line circulates widely under the name of Epictetus, the freed-slave Stoic whose teachings survive through his student Arrian. No passage in his surviving work matches it, so read it as a saying attached to his name rather than his own words.
