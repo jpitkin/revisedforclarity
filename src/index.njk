@@ -9,7 +9,7 @@ bodyClass: home
   <ul class="pieces">
     {%- for piece in collections.pieces %}
     <li><a href="{{ piece.url }}">{{ piece.data.title }}</a>
-      {%- if piece.data.author %}<span class="q">{{ piece.data.author }}</span>{% endif %}</li>
+      </li>
     {%- endfor %}
   </ul>
 </main>
