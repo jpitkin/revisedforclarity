@@ -1,4 +1,0 @@
-{
-  "layout": "piece.njk",
-  "permalink": "/{{ page.fileSlug }}/"
-}

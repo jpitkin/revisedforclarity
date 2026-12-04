@@ -36,6 +36,10 @@ Change the file and save it to GitHub. The address stays the same. Optionally ad
 - `theme: name` uses `src/styles/name.css` (copy `book.css`, the default, to start a new one).
 - A fully hand-built page: put an `.html` file in `src/pieces/` with `layout: false` at the top.
 
+## Unpublish (In revision)
+
+Add `status: revision` at the top of a piece. It leaves the site, the home page and the sitemap, but its file and its address stay: the address is reserved, and removing the line brings the piece back at the same address.
+
 ## Permanent addresses
 
 `published-urls.txt` lists every address ever published. The build fails if any of them would stop working, so a mistake never reaches the live site. After adding pages, run `npm run build` then `npm run register`.

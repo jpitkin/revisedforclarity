@@ -31,7 +31,17 @@ const exists = (url) => {
   return fs.existsSync(p) || fs.existsSync(p + ".html") || fs.existsSync(path.join(p, "index.html"));
 };
 
-const missing = registry.filter((url) => !exists(url) && !redirected.has(url));
+// Pieces marked `status: revision` are unpublished on purpose: their addresses
+// stay reserved for the revised version and are allowed to be missing for now.
+const piecesDir = path.join(root, "src", "pieces");
+const reserved = new Set(
+  fs.readdirSync(piecesDir)
+    .filter((f) => /\.(md|html|njk)$/.test(f))
+    .filter((f) => /^status:\s*revision\s*$/m.test(fs.readFileSync(path.join(piecesDir, f), "utf8").split(/^---$/m)[1] || ""))
+    .map((f) => "/" + f.replace(/\.(md|html|njk)$/, "") + "/")
+);
+
+const missing = registry.filter((url) => !exists(url) && !redirected.has(url) && !reserved.has(url));
 
 // Pages in this build, read from the generated sitemap
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
@@ -56,5 +66,9 @@ if (unregistered.length) {
     unregistered.forEach((u) => console.log("  " + u));
   }
 } else {
-  console.log(`All ${registry.length} published addresses are intact.`);
+  console.log(`All ${registry.length - reserved.size} published addresses are intact.`);
+}
+if (reserved.size) {
+  console.log("Reserved while in revision:");
+  [...reserved].forEach((u) => console.log("  " + u));
 }
