@@ -298,3 +298,21 @@ article h2.plan {
   main { padding-top: 0; }
   .ad-slot { display: none; }
 }
+
+/* Pieces made straight from John's Google Doc (scripts/doc-to-piece.js).
+   Alignment, indents, spacing, emphasis and relative sizes come from the Doc,
+   written on each paragraph; only the typeface, colours and line height are the site's. */
+.from-doc h1 { font-weight: 700; }
+.from-doc .subtitle { font-style: italic; }
+article.doc p, article.doc li { margin: 0; }
+article.doc .blank { height: 1.4em; }
+article.doc img { max-width: 100%; height: auto; vertical-align: middle; }
+.doc-table { display: grid; align-items: start; }
+.doc-table > .cell { min-width: 0; }
+@media (max-width: 640px) {
+  /* Side-by-side columns from a Doc table stack on phones, one column after the other. */
+  .doc-table { display: flex; flex-direction: column; }
+  .doc-table > .cell { order: var(--col); }
+  .doc-table > .gutter { display: none; }
+  .doc-table > .col-start { margin-top: 1.6em; }
+}

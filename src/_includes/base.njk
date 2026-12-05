@@ -12,7 +12,7 @@
 <link rel="canonical" href="{{ pageUrl }}">
 
 <meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:type" content="{{ 'article' if (quote or author) else 'website' }}">
+<meta property="og:type" content="{{ 'article' if (quote or author or fromDoc) else 'website' }}">
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDescription }}">
 <meta property="og:url" content="{{ pageUrl }}">
@@ -35,7 +35,7 @@
 {{ content | safe }}
 
 <footer class="colophon">
-  {%- if quote or author %}
+  {%- if quote or author or fromDoc %}
   <p class="cite">{{ site.author }}, &ldquo;{{ title }},&rdquo; <cite>{{ site.name }}</cite>, {{ date | monthYear }}.<br>
   <a href="{{ pageUrl }}">{{ pageUrl | replace("https://", "") }}</a></p>
   {%- if revised %}<p>Revised {{ revised | monthYear }}.</p>{% endif %}

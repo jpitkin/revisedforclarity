@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-<main>
+<main{% if fromDoc %} class="from-doc"{% endif %}>
   <h1>{{ title }}</h1>
   {%- if subtitle %}
   <p class="subtitle">{{ subtitle }}</p>
@@ -36,7 +36,7 @@ layout: base.njk
   </div>
   {%- endif %}
 
-  <article>
+  <article{% if fromDoc %} class="doc"{% endif %}>
 {{ content | safe }}
   </article>
 </main>

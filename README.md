@@ -26,6 +26,16 @@ A paragraph can take a named style by ending it with a label on the next line:
 
 Named styles: `{.turn}` (centered italic with a short rule above), `{.closing}` (centered final question).
 
+## Publish a piece from its Google Doc (the usual way)
+
+The Google Doc is the master copy. Export it from Drive as HTML (File → Download → Web page, or the Drive API's `text/html` export), then:
+
+```
+node scripts/doc-to-piece.js export.html <slug> --doc <googleDocId>
+```
+
+This writes `src/pieces/<slug>.html` with the Doc's own formatting: alignment (left, centered, right, justified), left and first-line indents, spacing before and after paragraphs, blank lines, bold / italic / underline, relative type sizes, side-by-side tables (stacked on phones) and images. The site keeps its own typeface, colours and line height. The Doc's first line is the title and the second the subtitle; the piece's date and any extra settings already on the site are kept.
+
 ## Edit a piece
 
 Change the file and save it to GitHub. The address stays the same. Optionally add `revised: 2027-03-01` at the top to show a "Revised" line.
