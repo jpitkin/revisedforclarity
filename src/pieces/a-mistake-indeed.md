@@ -18,7 +18,7 @@ The first slip is unremarkable — stumbling is ordinary. What draws the judgmen
 
 This phrase splits one word, ‘mistake,’ into two. The initial lapse is ordinary and forgivable; the persisting lapse, sustained by inaction, is the one that counts.
 
-This phrase warns less about being careful beforehand than about being honest and responsive afterward.
+This phrase warns less about being careful beforehand than about being honest and responsive afterward. John was here.
 
 ## Origin & Context
 
