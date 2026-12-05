@@ -263,8 +263,8 @@ article h2.plan {
 
 /* Home page list */
 .home main { max-width: 40rem; padding-top: 1.6rem; }
-/* The site name stays in the page for screen readers and search, but isn't shown. */
-.home h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.home h1 { margin-bottom: .5rem; }
+.home .tagline { margin: 0 auto 2rem; font-style: italic; font-size: 1.15rem; line-height: 1.22; text-align: center; color: var(--muted); }
 .pieces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .pieces li { padding: .55rem 0 .6rem; border-bottom: 1px solid var(--rule); }
 .pieces a { font-size: 1.1rem; color: var(--ink); text-decoration: none; }
