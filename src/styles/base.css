@@ -17,7 +17,7 @@ body {
 main {
   max-width: 36rem;
   margin: 0 auto;
-  padding: 3.5rem 1.4rem 2rem;
+  padding: 1.6rem 1.4rem 2rem;
 }
 
 a { color: var(--soil); }
@@ -290,7 +290,7 @@ article h2.plan {
 .ad-slot { margin: 0 auto 3rem; max-width: 36rem; }
 
 @media (max-width: 480px) {
-  main { padding-top: 2.4rem; }
+  main { padding-top: 1.25rem; }
   body { font-size: 1.07rem; }
 }
 
@@ -317,3 +317,15 @@ article.doc img { max-width: 100%; height: auto; vertical-align: middle; }
   .doc-table > .gutter { display: none; }
   .doc-table > .col-start { margin-top: 1.6em; }
 }
+
+/* The line between Part 1 and Part 2: the same space above and below it on every piece.
+   Blank lines and paragraph spacing from the Doc that sit right next to the line are
+   set aside here, so the gap doesn't depend on how each Doc happens to be spaced. */
+article.doc hr { margin: 1.4em 0; }
+/* blank lines in the run just before or just after the line */
+article.doc .blank:has(~ hr):not(:has(~ :not(.blank) ~ hr)),
+article.doc hr ~ .blank:not(hr ~ :not(.blank) ~ .blank) { display: none; }
+/* the last real paragraph above the line, and the first thing below it */
+article.doc > :not(.blank, hr):has(~ hr):not(:has(~ :not(.blank) ~ hr)) { margin-bottom: 0 !important; }
+article.doc > hr ~ :not(.blank):not(hr ~ :not(.blank) ~ *) { margin-top: 0 !important; }
+article.doc > hr ~ .doc-table:not(hr ~ :not(.blank) ~ *) > .cell > :first-child { margin-top: 0 !important; }
