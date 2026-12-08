@@ -16,7 +16,7 @@ export default function (eleventyConfig) {
   // "attribution", and the gap between the two is capped at ATTRIBUTION_GAP.
   const ATTRIBUTION_GAP = 0.2; // em
   const P = /<p\b([^>]*)>([\s\S]*?)<\/p>/g;
-  const startsWithDash = (inner) => /^(?:\s|<[^>]+>)*(?:&mdash;|\u2014)/.test(inner);
+  const startsWithDash = (inner) => /^(?:\s|<[^>]+>)*(?:&mdash;|\u2014|-\s)/.test(inner); // "- Author" too
   const marginOf = (attrs, side) => {
     const m = attrs.match(new RegExp(`margin-${side}:\\s*([\\d.]+)em`));
     return m ? parseFloat(m[1]) : null;
@@ -53,6 +53,44 @@ export default function (eleventyConfig) {
     }
     return out;
   });
+
+  // Site-wide rule (John, 2026-12-08): the restatement (the quote rewritten,
+  // set in italics) is indented on both sides, narrower than the body text,
+  // whatever margins the Doc has. It is found as the last all-italic paragraph
+  // of Part 1 (before the first <hr>), not counting the opening quote, its
+  // attribution, or anything inside a table.
+  const RESTATEMENT_INDENT = 2.08; // em, each side (what John set in the Healing Doc)
+  eleventyConfig.addTransform("restatement-indent", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !content.includes('<article class="doc">')) return content;
+    const start = content.indexOf('<article class="doc">');
+    const end = content.indexOf("</article>", start);
+    let part1End = content.indexOf("<hr", start);
+    if (part1End === -1 || part1End > end) part1End = end;
+    const table = content.indexOf('<div class="doc-table"', start);
+    if (table !== -1 && table < part1End) part1End = table;
+    const region = content.slice(start, part1End);
+    const paras = [...region.matchAll(P)];
+    const allItalic = (inner) => /^\s*<em>(?:(?!<\/em>)[\s\S])*<\/em>\s*$/.test(inner);
+    const quoteLike = (inner) => /^(?:\s|<[^>]+>)*(?:&ldquo;|\u201c|"|&mdash;|\u2014|-\s)/.test(inner);
+    const ok = (m, i) => i >= 2 && allItalic(m[2]) && !quoteLike(m[2]) && !/class="attribution/.test(m[1]);
+    let last = -1;
+    paras.forEach((m, i) => { if (ok(m, i)) last = i; });
+    if (last === -1) return content;
+    // A restatement can run over several italic lines in a row: indent them all
+    let first = last;
+    while (first > 0 && ok(paras[first - 1], first - 1) &&
+      region.slice(paras[first - 1].index + paras[first - 1][0].length, paras[first].index).trim() === "") first--;
+    let out = content;
+    for (let i = last; i >= first; i--) out = indent(out, start + paras[i].index, paras[i]);
+    return out;
+  });
+  function indent(content, at, pick) {
+    let attrs = pick[1].replace(/margin-(left|right):[^;"]*;?/g, "").replace(/text-indent:[^;"]*;?/g, "");
+    const decl = `margin-left:${RESTATEMENT_INDENT}em;margin-right:${RESTATEMENT_INDENT}em`;
+    attrs = /style="/.test(attrs) ? attrs.replace(/style="/, `style="${decl};`) : `${attrs} style="${decl}"`;
+    attrs = /class="/.test(attrs) ? attrs.replace(/class="/, 'class="restatement ') : ` class="restatement"${attrs}`;
+    return content.slice(0, at) + `<p${attrs}>${pick[2]}</p>` + content.slice(at + pick[0].length);
+  }
 
   // All pieces, newest first
   eleventyConfig.addCollection("pieces", (api) =>
