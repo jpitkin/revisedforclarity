@@ -42,6 +42,18 @@ const IMAGES = path.join(ROOT, "src/images");
 const root = parse(fs.readFileSync(exportPath, "utf8"), { comment: false });
 const body = root.querySelector("body");
 
+// Google Docs comments are margin notes, not text: drop their [a] markers and
+// the comment boxes the export appends at the end of the body.
+for (const a of body.querySelectorAll('a[id^="cmnt_ref"]')) {
+  const sup = a.parentNode;
+  (sup?.tagName === "SUP" && sup.childNodes.length === 1 ? sup : a).remove();
+}
+for (const a of body.querySelectorAll('a[id^="cmnt"]')) {
+  let box = a;
+  while (box.parentNode && box.parentNode !== body) box = box.parentNode;
+  box.remove();
+}
+
 // ---------- style helpers ----------
 const styleOf = (el) => {
   const out = {};
