@@ -310,6 +310,9 @@ article.doc .blank { height: 1.4em; }
 article.doc img { max-width: 100%; height: auto; vertical-align: middle; }
 .doc-table { display: grid; align-items: start; }
 .doc-table > .cell { min-width: 0; }
+/* A Doc table with no empty spacer column between its columns (e.g. a plain two-column table)
+   gets the same separation the spacer column gives the other pieces (about 2rem). */
+.doc-table:not(:has(> .gutter)) { column-gap: 2.1rem; }
 @media (max-width: 640px) {
   /* Side-by-side columns from a Doc table stack on phones, one column after the other. */
   .doc-table { display: flex; flex-direction: column; }
