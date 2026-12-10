@@ -34,3 +34,4 @@
 /circumstance-is-never-what-fixes-your-fate/
 /the-life-you-want-is-not-a-summit/
 /types-of-quotes/
+/simple-neat-and-wrong/
