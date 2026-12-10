@@ -5,6 +5,7 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ site.url }}/</loc></url>
+  <url><loc>{{ site.url }}/types-of-quotes/</loc></url>
   {%- for piece in collections.pieces %}
   <url><loc>{{ site.url }}{{ piece.url }}</loc><lastmod>{{ (piece.data.revised or piece.date) | isoDate }}</lastmod></url>
   {%- endfor %}
