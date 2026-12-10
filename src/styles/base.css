@@ -268,6 +268,7 @@ article h2.plan {
 .pieces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .pieces li { padding: .55rem 0 .6rem; border-bottom: 1px solid var(--rule); }
 .home .blurb { margin: 2.4rem 0 0; font-size: 1rem; line-height: 1.4; text-align: left; color: var(--muted); }
+.home .blurb + .blurb { margin-top: .9rem; }
 .pieces a { font-size: 1.1rem; color: var(--ink); text-decoration: none; }
 .pieces a:hover { text-decoration: underline; }
 .pieces .sub { display: block; font-style: italic; color: var(--muted); font-size: .92rem; line-height: 1.22; margin-top: .1rem; }

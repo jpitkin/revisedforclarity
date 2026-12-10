@@ -101,6 +101,11 @@ export default function (eleventyConfig) {
     new Date(d).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
   );
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+  // Home page blurb: a blank line starts a new paragraph, a single line break stays a line break.
+  eleventyConfig.addFilter("blurbParas", (t) =>
+    String(t || "").replace(/\r\n?/g, "\n").split(/\n[ \t]*\n+/).map((p) => p.trim()).filter(Boolean)
+      .map((p) => '<p class="blurb">' + p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").split(/[ \t]*\n[ \t]*/).join("<br>\n") + "</p>")
+      .join("\n  "));
   eleventyConfig.addFilter("year", (d) => new Date(d).getUTCFullYear());
 
   return {

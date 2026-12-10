@@ -11,5 +11,5 @@ bodyClass: home
     <li><a href="{{ piece.url }}">{{ piece.data.title }}</a>{% if piece.data.subtitle %}<span class="sub">{{ piece.data.subtitle }}</span>{% endif %}</li>
     {%- endfor %}
   </ul>
-  <p class="blurb">{{ site.blurb }}</p>
+  {{ site.blurb | blurbParas | safe }}
 </main>
