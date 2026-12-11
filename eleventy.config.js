@@ -92,9 +92,10 @@ export default function (eleventyConfig) {
     return content.slice(0, at) + `<p${attrs}>${pick[2]}</p>` + content.slice(at + pick[0].length);
   }
 
-  // All pieces, newest first
+  // All pieces, alphabetical by title (home page list)
   eleventyConfig.addCollection("pieces", (api) =>
-    api.getFilteredByGlob("src/pieces/*.{md,html,njk}").sort((a, b) => b.date - a.date)
+    api.getFilteredByGlob("src/pieces/*.{md,html,njk}").sort((a, b) =>
+      String(a.data.title).localeCompare(String(b.data.title), "en", { sensitivity: "base" }))
   );
 
   eleventyConfig.addFilter("monthYear", (d) =>
