@@ -351,3 +351,15 @@ dl.types ul.examples { margin: -.4rem 0 1.1rem; padding-left: 1.2rem; }
 dl.types ul.examples li { margin: 0 0 .45rem; }
 .types .back { margin: 2rem 0 0; text-align: center; font-size: 1rem; }
 .home .more { margin: 1.4rem 0 0; font-size: 1rem; }
+
+/* Footnotes (John, 2026-12-17): notes on each quoted author and work, at the very end
+   of a piece, under a short rule, in smaller type. The number under the quote links here. */
+article.doc .footnotes { margin-top: 2.4em; padding-top: 0.9em; position: relative; }
+article.doc .footnotes::before { content: ""; position: absolute; top: 0; left: 0; width: 8rem; border-top: 1px solid currentColor; }
+article.doc .footnotes p { font-size: 0.85em !important; line-height: 1.5; text-align: left !important;
+  margin: 0 0 0.6em !important; }
+article.doc .footnotes p * { font-size: inherit !important; }
+article.doc .footnotes sup { font-size: 0.7em !important; }
+article.doc .footnotes p:last-child { margin-bottom: 0 !important; }
+article.doc .footnotes sup a, article.doc sup.fnref a { color: inherit; text-decoration: none; }
+article.doc sup { font-size: 0.7em; line-height: 0; }

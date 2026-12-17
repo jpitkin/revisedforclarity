@@ -92,6 +92,51 @@ export default function (eleventyConfig) {
     return content.slice(0, at) + `<p${attrs}>${pick[2]}</p>` + content.slice(at + pick[0].length);
   }
 
+  // Site-wide rule (John, 2026-12-17): the line under a quote gives the name only,
+  // with a footnote number ("— Ram Dass¹"); the notes on the author and the work sit
+  // at the very end of the piece. In the Doc they are the last paragraphs, each
+  // starting with its number in superscript. Here they are gathered into
+  // <div class="footnotes"> (smaller type, a short rule above), and each number
+  // under a quote links down to its note.
+  const FN_START = /^(?:\s|<(?!sup)[^>]+>)*<sup>\s*(\d+)\s*<\/sup>/;
+  eleventyConfig.addTransform("footnotes", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !content.includes('<article class="doc">')) return content;
+    const start = content.indexOf('<article class="doc">');
+    const end = content.indexOf("</article>", start);
+    let body = content.slice(start, end);
+    // Walk back from the end over trailing blank lines and footnote paragraphs.
+    const paras = [...body.matchAll(P)];
+    let cut = body.length, notes = [], i = paras.length - 1;
+    const tail = (m) => body.slice(m.index + m[0].length, cut).replace(/<\/?(?:div)[^>]*>/g, "").trim();
+    for (; i >= 0; i--) {
+      const m = paras[i];
+      if (tail(m) !== "") break; // something other than a paragraph sits after it
+      const blank = /class="blank/.test(m[1]) && m[2].trim() === "";
+      const fn = m[2].match(FN_START);
+      if (!blank && !fn) break;
+      if (fn) notes.unshift({ m, n: fn[1] });
+      cut = m.index;
+    }
+    if (!notes.length) return content;
+    const first = notes[0].m.index;
+    const lead = body.slice(0, first).replace(/(?:<p class="blank"[^>]*><\/p>\s*)+$/, "");
+    const html = notes.map(({ m, n }) => {
+      const inner = m[2].replace(FN_START, (s) => s.replace(/<sup>\s*\d+\s*<\/sup>/, `<sup><a href="#fnref${n}">${n}</a></sup>`));
+      const attrs = m[1].replace(/\s*id="[^"]*"/, "");
+      return `<p id="fn${n}"${attrs}>${inner}</p>`;
+    }).join("\n");
+    // The numbers under the quotes link to their notes
+    // (the first <sup>N</sup> above the notes for each note number)
+    const seen = new Set(notes.map((x) => x.n));
+    const linked = lead.replace(/<sup>\s*(\d+)\s*<\/sup>/g, (s, n) => {
+      if (!seen.has(n)) return s;
+      seen.delete(n);
+      return `<sup class="fnref"><a id="fnref${n}" href="#fn${n}">${n}</a></sup>`;
+    });
+    body = `${linked}\n<div class="footnotes">\n${html}\n</div>\n`;
+    return content.slice(0, start) + body + content.slice(end);
+  });
+
   // All pieces, alphabetical by title (home page list)
   eleventyConfig.addCollection("pieces", (api) =>
     api.getFilteredByGlob("src/pieces/*.{md,html,njk}").sort((a, b) =>
