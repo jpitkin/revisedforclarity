@@ -64,3 +64,4 @@
 /when-the-ground-moves/
 /your-zone-of-genius/
 /work-worth-doing/
+/sharpen-your-pencil/
