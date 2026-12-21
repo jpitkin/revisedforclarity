@@ -1,0 +1,39 @@
+{#- Email sign-up. Posts straight to John's Kit form, which sends the
+    confirmation email. Nothing shows until signup.formId and both tag ids
+    are filled in in src/_data/site.json. These ids are public, not secrets. #}
+{%- if site.signup.formId and site.signup.weeklyTag and site.signup.dailyTag %}
+<form class="signup" id="subscribe" method="post" action="https://app.kit.com/forms/{{ site.signup.formId }}/subscriptions">
+  <label class="signup-title" for="signup-email">Get these pieces by email</label>
+  <div class="signup-row">
+    <input id="signup-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
+    <button type="submit">Subscribe</button>
+  </div>
+  <fieldset>
+    <legend>How often?</legend>
+    <label><input type="radio" name="tags[]" value="{{ site.signup.weeklyTag }}" checked> Weekly</label>
+    <label><input type="radio" name="tags[]" value="{{ site.signup.dailyTag }}"> Daily</label>
+  </fieldset>
+  <p class="signup-status" role="status"></p>
+</form>
+<script>
+(function () {
+  var form = document.getElementById("subscribe");
+  var status = form.querySelector(".signup-status");
+  var button = form.querySelector("button");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = "Sending…";
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status !== "success") throw new Error(d.status);
+        form.classList.add("done");
+        status.textContent = "Almost done. Check your inbox for an email with a link to confirm.";
+      })
+      // Anything else (a spam check, a blocked request): hand over to Kit's own page.
+      .catch(function () { form.submit(); });
+  });
+})();
+</script>
+{%- endif %}
