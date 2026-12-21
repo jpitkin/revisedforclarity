@@ -6,8 +6,6 @@
   "author": "John W. Pitkin",
   "description": "Essays by John W. Pitkin.",
   "signup": {
-    "formId": "",
-    "weeklyTag": "",
-    "dailyTag": ""
+    "formId": ""
   }
 }

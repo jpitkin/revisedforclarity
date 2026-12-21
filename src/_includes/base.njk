@@ -39,7 +39,7 @@
   <p class="cite">{{ site.author }}, &ldquo;{{ title }},&rdquo; <cite>{{ site.name }}</cite>, {{ date | monthYear }}.<br>
   <a href="{{ pageUrl }}">{{ pageUrl | replace("https://", "") }}</a></p>
   {%- if site.signup.formId %}
-  <p><a href="/#subscribe">Get these pieces by email</a></p>
+  <p><a href="/#subscribe">Get one piece by email every Sunday</a></p>
   {%- endif %}
   {%- if revised %}<p>Revised {{ revised | monthYear }}.</p>{% endif %}
   <p><a href="/">{{ site.name }}</a> &middot; &copy; {{ date | year }} {{ site.author }}</p>

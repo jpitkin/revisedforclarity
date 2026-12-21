@@ -372,10 +372,7 @@ article.doc sup { font-size: 0.7em; line-height: 0; }
 .signup input[type="email"] { flex: 1; min-width: 0; background: var(--paper); color: var(--ink); }
 .signup button { background: var(--ink); color: var(--paper); cursor: pointer; }
 .signup button:disabled { opacity: .6; cursor: default; }
-.signup fieldset { display: flex; justify-content: center; gap: 1.2rem; margin: .7rem 0 0; padding: 0; border: 0; }
-.signup legend { float: left; padding: 0; }
-.signup fieldset input { accent-color: var(--ink); margin: 0 .25rem 0 0; }
 .signup-status { margin: .7rem 0 0; }
 .signup-status:empty { display: none; }
-.signup.done .signup-row, .signup.done fieldset { display: none; }
+.signup.done .signup-row { display: none; }
 @media print { .signup { display: none; } }

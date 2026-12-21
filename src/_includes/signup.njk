@@ -1,18 +1,13 @@
 {#- Email sign-up. Posts straight to John's Kit form, which sends the
-    confirmation email. Nothing shows until signup.formId and both tag ids
-    are filled in in src/_data/site.json. These ids are public, not secrets. #}
-{%- if site.signup.formId and site.signup.weeklyTag and site.signup.dailyTag %}
+    confirmation email. Nothing shows until signup.formId is
+    filled in in src/_data/site.json. The id is public, not a secret. #}
+{%- if site.signup.formId %}
 <form class="signup" id="subscribe" method="post" action="https://app.kit.com/forms/{{ site.signup.formId }}/subscriptions">
-  <label class="signup-title" for="signup-email">Get these pieces by email</label>
+  <label class="signup-title" for="signup-email">Get one piece by email every Sunday</label>
   <div class="signup-row">
     <input id="signup-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
     <button type="submit">Subscribe</button>
   </div>
-  <fieldset>
-    <legend>How often?</legend>
-    <label><input type="radio" name="tags[]" value="{{ site.signup.weeklyTag }}" checked> Weekly</label>
-    <label><input type="radio" name="tags[]" value="{{ site.signup.dailyTag }}"> Daily</label>
-  </fieldset>
   <p class="signup-status" role="status"></p>
 </form>
 <script>
