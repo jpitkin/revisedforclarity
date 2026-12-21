@@ -14,9 +14,17 @@ export default {
 
   async scheduled(event, env) {
     if (!env.KIT_API_KEY) return console.log("KIT_API_KEY is not set, so no email was scheduled.");
-    console.log(await scheduleNext(env, new Date(event.scheduledTime + DAY)));
+    console.log(await scheduleNext(env, nextSunday(event.scheduledTime)));
   },
 };
+
+// The first Sunday 13:00 UTC (6 AM in Arizona) after the given time
+export function nextSunday(from) {
+  const d = new Date(from);
+  d.setUTCHours(13, 0, 0, 0);
+  while (d.getUTCDay() !== 0 || d.getTime() <= from) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
 
 export async function scheduleNext(env, sendAt) {
   const res = await env.ASSETS.fetch(new Request("https://assets.local/email/pieces.json"));

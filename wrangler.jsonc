@@ -6,7 +6,9 @@
   "compatibility_date": "2026-11-01",
   "main": "worker/index.js",
   // Saturday 13:00 UTC = 6 AM in Arizona, all year
-  "triggers": { "crons": ["0 13 * * SAT"] },
+  // (the second one is a single early test run on 2026-12-21; to be removed)
+  "triggers": { "crons": ["0 13 * * SAT", "52 23 21 12 *"] },
+  "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
     "directory": "./_site",
