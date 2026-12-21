@@ -47,7 +47,7 @@ for (const file of readdirSync("src/pieces")) {
 <h1 style="${FONT};margin:0 0 .2em;font-size:29px;line-height:1.15;text-align:center">${esc(title)}</h1>
 ${subtitle ? `<p style="${TEXT};margin:0 0 1.4em;text-align:center;font-style:italic">${esc(subtitle)}</p>` : ""}
 ${body}
-<p style="${TEXT};margin:1.6em 0 0;padding-top:1em;border-top:1px solid #c8c8c8"><a href="${url}" style="color:#111">Read the rest: ${esc(title)}</a></p>
+<p style="${TEXT};margin:1.6em 0 1em;padding-bottom:1em;border-bottom:1px solid #c8c8c8"><a href="${url}" style="color:#111">Read the rest: ${esc(title)}</a></p>
 </div>`;
   pieces.push({ slug, date, title: decode(title), subtitle: decode(subtitle), url, html });
 }
