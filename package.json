@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Revised for Clarity — revisedforclarity.com",
   "scripts": {
-    "build": "eleventy && node scripts/check-urls.js",
+    "build": "eleventy && node scripts/email-feed.js && node scripts/check-urls.js",
     "start": "eleventy --serve",
     "register": "node scripts/check-urls.js --register"
   },

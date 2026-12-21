@@ -1,9 +1,14 @@
-// Cloudflare settings: serve the built site in _site as plain static files.
+// Cloudflare settings: serve the built site in _site as plain static files,
+// plus one weekly job (worker/index.js) that schedules the Sunday email in Kit.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "revisedforclarity",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
+  // Saturday 13:00 UTC = 6 AM in Arizona, all year
+  "triggers": { "crons": ["0 13 * * SAT"] },
   "assets": {
+    "binding": "ASSETS",
     "directory": "./_site",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
