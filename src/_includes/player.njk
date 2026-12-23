@@ -1,0 +1,63 @@
+{#- Play bar under the title, for a piece with a recording in src/_data/audio.json.
+    Nothing downloads until the reader presses play. Without JavaScript the
+    browser's own audio controls show instead. #}
+{%- set recording = audio[page.fileSlug] %}
+{%- if recording %}
+<div class="player">
+  <audio controls preload="none" src="{{ recording.url }}" data-seconds="{{ recording.seconds }}" data-title="{{ title }}"></audio>
+</div>
+<script>
+(function () {
+  var box = document.querySelector(".player");
+  var audio = box.querySelector("audio");
+  var length = Number(audio.dataset.seconds);
+  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  audio.controls = false;
+  box.insertAdjacentHTML("beforeend",
+    '<button type="button" aria-label="Listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5v14l11-7z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>' +
+    '<span class="player-label" aria-hidden="true">Listen</span>' +
+    '<input type="range" min="0" step="1" value="0" aria-label="Position in the recording">' +
+    '<span class="player-time"></span><p class="player-status" role="status"></p>');
+  var button = box.querySelector("button");
+  var slider = box.querySelector("input");
+  var time = box.querySelector(".player-time");
+  var status = box.querySelector(".player-status");
+  var dragging = false;
+
+  function show(at) {
+    slider.max = Math.floor(length);
+    slider.value = at;
+    slider.style.setProperty("--played", (length ? 100 * Math.min(at / length, 1) : 0) + "%");
+    slider.setAttribute("aria-valuetext", clock(at) + " of " + clock(length));
+    time.textContent = clock(at) + " / " + clock(length);
+  }
+  show(0);
+
+  button.addEventListener("click", function () {
+    if (!audio.paused) return audio.pause();
+    status.textContent = "";
+    if (audio.error) audio.load();
+    audio.play().catch(function (e) {
+      if (e.name !== "AbortError") status.textContent = "The recording could not be played. Please try again.";
+    });
+  });
+  slider.addEventListener("input", function () { dragging = true; show(Number(slider.value)); });
+  slider.addEventListener("change", function () { dragging = false; audio.currentTime = Number(slider.value); });
+  audio.addEventListener("timeupdate", function () { if (!dragging) show(audio.currentTime); });
+  audio.addEventListener("loadedmetadata", function () {
+    if (isFinite(audio.duration)) length = Math.round(audio.duration);
+    if (!dragging) show(audio.currentTime);
+  });
+  audio.addEventListener("ended", function () { audio.currentTime = 0; show(0); });
+  audio.addEventListener("pause", function () { box.classList.remove("playing"); button.setAttribute("aria-label", "Listen"); });
+  audio.addEventListener("play", function () {
+    box.classList.add("playing");
+    button.setAttribute("aria-label", "Pause");
+    // The title shown on a phone's lock screen while it plays
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: audio.dataset.title, artist: "{{ site.name }}" });
+  });
+})();
+</script>
+{%- endif %}
