@@ -36,6 +36,10 @@ node scripts/doc-to-piece.js export.html <slug> --doc <googleDocId>
 
 This writes `src/pieces/<slug>.html` with the Doc's own formatting: alignment (left, centered, right, justified), left and first-line indents, spacing before and after paragraphs, blank lines, bold / italic / underline, relative type sizes, side-by-side tables (stacked on phones) and images. The site keeps its own typeface, colours and line height. The Doc's first line is the title and the second the subtitle; the piece's date and any extra settings already on the site are kept.
 
+## Audio player
+
+Each piece with a recording in the podcast feed shows a play bar under its title. Once a new or re-recorded episode is in the feed, run `npm run audio` and commit `src/_data/audio.json`. A piece without a recording shows no player.
+
 ## Edit a piece
 
 Change the file and save it to GitHub. The address stays the same. Optionally add `revised: 2027-03-01` at the top to show a "Revised" line.
