@@ -395,3 +395,8 @@ article.doc sup { font-size: 0.7em; line-height: 0; }
 .player-status { flex-basis: 100%; margin: .4rem 0 0; text-align: center; }
 .player-status:empty { display: none; }
 @media print { .player { display: none; } }
+
+/* Bulleted lists from a Doc: the Doc sets each item's own indent, so the browser's
+   extra list padding is dropped, and items sit close together as they do in the Doc. */
+.doc-list { margin: 0; padding: 0; }
+.doc-list li:not(:last-child) { margin-bottom: 0.2em !important; }
