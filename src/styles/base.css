@@ -377,8 +377,10 @@ article.doc sup { font-size: 0.7em; line-height: 0; }
 .signup.done .signup-row { display: none; }
 @media print { .signup { display: none; } }
 
-/* Play bar under the title */
-.player { display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; max-width: 27rem; margin: -.3rem auto 1.5rem; font-size: 1rem; }
+/* Play bar at the end of a piece, just above the line over the citation */
+main:has(> .player) { padding-bottom: 1.2rem; }
+main:has(> .player) + .colophon { margin-top: 0; }
+.player { display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; max-width: 27rem; margin: 2.2rem auto 0; font-size: 1rem; }
 .player audio[controls] { width: 100%; }
 .player button { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
 .player button svg { display: block; width: 1.5rem; height: 1.5rem; margin: auto; fill: currentColor; }

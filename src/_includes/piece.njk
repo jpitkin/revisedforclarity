@@ -6,7 +6,6 @@ layout: base.njk
   {%- if subtitle %}
   <p class="subtitle">{{ subtitle }}</p>
   {%- endif %}
-  {%- include "player.njk" %}
 
   {%- if opening %}
   <p class="opening">{{ opening }}</p>
@@ -40,4 +39,5 @@ layout: base.njk
   <article{% if fromDoc %} class="doc"{% endif %}>
 {{ content | safe }}
   </article>
+  {%- include "player.njk" %}
 </main>
