@@ -103,6 +103,14 @@
     "url": "https://jpitkin.github.io/Test/episodes/Follow_Your_Own_Destiny.mp3",
     "seconds": 130
   },
+  "galileos-unanswered-question": {
+    "url": "https://jpitkin.github.io/Test/episodes/Galileos_Unanswered_Question.mp3",
+    "seconds": 222
+  },
+  "getting-by-alone": {
+    "url": "https://jpitkin.github.io/Test/episodes/Getting_By_Alone.mp3",
+    "seconds": 292
+  },
   "give-me-a-lever-long-enough": {
     "url": "https://jpitkin.github.io/Test/episodes/Give_Me_a_Lever_Long_Enough.mp3",
     "seconds": 152
@@ -131,6 +139,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/It_Is_Better_to_Conquer_Yourself.mp3",
     "seconds": 126
   },
+  "keep-driving-west": {
+    "url": "https://jpitkin.github.io/Test/episodes/Keep_Driving_West.mp3",
+    "seconds": 273
+  },
   "keep-your-eyes-open": {
     "url": "https://jpitkin.github.io/Test/episodes/Keep_Your_Eyes_Open.mp3",
     "seconds": 209
@@ -147,6 +159,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/Know_the_Place_for_the_First_Time.mp3",
     "seconds": 138
   },
+  "know-what-you-are-making": {
+    "url": "https://jpitkin.github.io/Test/episodes/Know_What_You_Are_Making.mp3",
+    "seconds": 187
+  },
   "knowing-how-little-you-understand": {
     "url": "https://jpitkin.github.io/Test/episodes/Knowing_How_Little_You_Understand.mp3",
     "seconds": 126
@@ -162,6 +178,10 @@
   "leave-the-bread-at-home": {
     "url": "https://jpitkin.github.io/Test/episodes/Leave_the_Bread_at_Home.mp3",
     "seconds": 270
+  },
+  "let-the-machine-help": {
+    "url": "https://jpitkin.github.io/Test/episodes/Let_the_Machine_Help.mp3",
+    "seconds": 191
   },
   "letting-go-and-holding-in": {
     "url": "https://jpitkin.github.io/Test/episodes/Letting_Go_and_Holding_In.mp3",
@@ -202,6 +222,10 @@
   "not-every-reason-is-an-excuse": {
     "url": "https://jpitkin.github.io/Test/episodes/Not_Every_Reason_Is_an_Excuse.mp3",
     "seconds": 238
+  },
+  "one-word-at-the-right-time": {
+    "url": "https://jpitkin.github.io/Test/episodes/One_Word_at_the_Right_Time.mp3",
+    "seconds": 220
   },
   "our-deeds-determine-us": {
     "url": "https://jpitkin.github.io/Test/episodes/Our_Deeds_Determine_Us.mp3",
@@ -282,6 +306,10 @@
   "start-with-what-you-can-do": {
     "url": "https://jpitkin.github.io/Test/episodes/Start_With_What_You_Can_Do.mp3",
     "seconds": 153
+  },
+  "start-with-your-own-corner": {
+    "url": "https://jpitkin.github.io/Test/episodes/Start_With_Your_Own_Corner.mp3",
+    "seconds": 209
   },
   "stay-long-enough-to-belong": {
     "url": "https://jpitkin.github.io/Test/episodes/Stay_Long_Enough_to_Belong.mp3",
