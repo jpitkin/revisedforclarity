@@ -239,9 +239,17 @@
     "url": "https://jpitkin.github.io/Test/episodes/Simple_Neat_and_Wrong.mp3",
     "seconds": 150
   },
+  "slow-on-purpose": {
+    "url": "https://jpitkin.github.io/Test/episodes/Slow_on_Purpose.mp3",
+    "seconds": 238
+  },
   "sound-like-yourself": {
     "url": "https://jpitkin.github.io/Test/episodes/Sound_Like_Yourself.mp3",
     "seconds": 172
+  },
+  "spend-your-options": {
+    "url": "https://jpitkin.github.io/Test/episodes/Spend_Your_Options.mp3",
+    "seconds": 178
   },
   "standing-alone-pulling-together": {
     "url": "https://jpitkin.github.io/Test/episodes/Standing_Alone_Pulling_Together.mp3",
@@ -286,6 +294,10 @@
   "the-gap-you-cant-see": {
     "url": "https://jpitkin.github.io/Test/episodes/The_Gap_You_Cant_See.mp3",
     "seconds": 237
+  },
+  "the-kingdom-and-the-bridle": {
+    "url": "https://jpitkin.github.io/Test/episodes/The_Kingdom_and_the_Bridle.mp3",
+    "seconds": 199
   },
   "the-life-you-want-is-not-a-summit": {
     "url": "https://jpitkin.github.io/Test/episodes/The_Life_You_Want_Is_Not_a_Summit.mp3",
@@ -343,6 +355,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/The_Thrill_of_Creative_Effort.mp3",
     "seconds": 121
   },
+  "the-wheel-and-the-ox": {
+    "url": "https://jpitkin.github.io/Test/episodes/The_Wheel_and_the_Ox.mp3",
+    "seconds": 191
+  },
   "the-wind-was-already-blowing": {
     "url": "https://jpitkin.github.io/Test/episodes/The_Wind_Was_Already_Blowing.mp3",
     "seconds": 215
@@ -395,6 +411,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/What_Sort_of_Person_You_Are_Becoming.mp3",
     "seconds": 176
   },
+  "what-the-sand-shows": {
+    "url": "https://jpitkin.github.io/Test/episodes/What_the_Sand_Shows.mp3",
+    "seconds": 212
+  },
   "what-you-know-for-sure": {
     "url": "https://jpitkin.github.io/Test/episodes/What_You_Know_for_Sure.mp3",
     "seconds": 135
@@ -407,13 +427,29 @@
     "url": "https://jpitkin.github.io/Test/episodes/When_the_Hard_Part_Comes_First.mp3",
     "seconds": 138
   },
+  "when-the-neighbor-comes-home": {
+    "url": "https://jpitkin.github.io/Test/episodes/When_the_Neighbor_Comes_Home.mp3",
+    "seconds": 260
+  },
+  "when-the-weakness-stays": {
+    "url": "https://jpitkin.github.io/Test/episodes/When_the_Weakness_Stays.mp3",
+    "seconds": 199
+  },
   "when-you-follow-your-bliss": {
     "url": "https://jpitkin.github.io/Test/episodes/When_You_Follow_Your_Bliss.mp3",
     "seconds": 173
   },
+  "where-the-sum-went-wrong": {
+    "url": "https://jpitkin.github.io/Test/episodes/Where_the_Sum_Went_Wrong.mp3",
+    "seconds": 231
+  },
   "who-checked-the-road": {
     "url": "https://jpitkin.github.io/Test/episodes/Who_Checked_the_Road.mp3",
     "seconds": 265
+  },
+  "whose-sacrifice": {
+    "url": "https://jpitkin.github.io/Test/episodes/Whose_Sacrifice.mp3",
+    "seconds": 218
   },
   "work-worth-doing": {
     "url": "https://jpitkin.github.io/Test/episodes/Work_Worth_Doing_Article.mp3",
