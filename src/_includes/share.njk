@@ -1,0 +1,37 @@
+{#- Sharing links under the footnotes, above the page footer. Plain links: no
+    outside scripts, nothing loaded from Facebook and no counters. "Text" shows on
+    touch screens only; "Copy link" and "More" need JavaScript, and "More" (the
+    device's own share menu) shows only where the browser has one. #}
+{%- set shareUrl = (site.url + page.url) | urlencode %}
+{%- set shareTitle = title | string | urlencode %}
+<nav class="share" aria-label="Share this piece">
+  <span class="share-label">Share</span>
+  <a href="mailto:?subject={{ shareTitle }}&amp;body={{ shareTitle }}%0D%0A{{ shareUrl }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"/></svg>Email</a>
+  <a class="share-text" href="sms:?&amp;body={{ shareTitle }}%0A{{ shareUrl }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v12H11l-5 4v-4H3z"/></svg>Text</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ shareUrl }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM13 21v-9.5c0-2 .8-3 3.4-3M10 13h6"/></svg>Facebook</a>
+  <button type="button" class="share-copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM16 8V3H4v13h4"/></svg><span role="status">Copy link</span></button>
+  <button type="button" class="share-more" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>More</button>
+</nav>
+<script>
+(function () {
+  var box = document.querySelector(".share");
+  var copy = box.querySelector(".share-copy");
+  var more = box.querySelector(".share-more");
+  var url = {{ (site.url + page.url) | dump | safe }};
+  var label = copy.querySelector("span");
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(url).then(function () { label.textContent = "Copied"; },
+        function () { label.textContent = "Not copied"; });
+      setTimeout(function () { label.textContent = "Copy link"; }, 2500);
+    });
+  }
+  if (navigator.share) {
+    more.hidden = false;
+    more.addEventListener("click", function () {
+      navigator.share({ title: document.querySelector("h1").textContent, url: url }).catch(function () {});
+    });
+  }
+})();
+</script>

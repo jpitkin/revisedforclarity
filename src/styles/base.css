@@ -401,3 +401,22 @@ article.doc .player ~ .footnotes { margin-top: 1.2rem; }
    extra list padding is dropped, and items sit close together as they do in the Doc. */
 .doc-list { margin: 0; padding: 0; }
 .doc-list li:not(:last-child) { margin-bottom: 0.2em !important; }
+
+/* Sharing links between the footnotes and the page footer */
+.share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 1.3rem; margin: 2.2rem 0 0; font-size: .95rem; }
+.share-label { font-style: italic; }
+.share a, .share button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.share a:hover, .share button:hover { text-decoration: underline; }
+.share a:focus-visible, .share button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.share [hidden], .share .share-text { display: none; }
+@media (pointer: coarse) { .share .share-text { display: inline-flex; } }
+@media (max-width: 480px) {
+  /* One row of equal columns, each word under its icon */
+  .share { column-gap: 0; }
+  .share-label { flex-basis: 100%; margin-bottom: .4rem; text-align: center; }
+  .share a, .share button, .share .share-text { flex: 1; flex-direction: column; justify-content: center; gap: .2rem; font-size: .85rem; }
+  .share svg { width: 1.4rem; height: 1.4rem; }
+}
+main:has(> .share) + .colophon { margin-top: 1rem; }
+@media print { .share { display: none; } }
