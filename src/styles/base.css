@@ -377,9 +377,8 @@ article.doc sup { font-size: 0.7em; line-height: 0; }
 .signup.done .signup-row { display: none; }
 @media print { .signup { display: none; } }
 
-/* Play bar at the end of a piece, just above the line over the citation */
-main:has(> .player) { padding-bottom: 1.2rem; }
-main:has(> .player) + .colophon { margin-top: 0; }
+/* Play bar at the end of a piece, just above the line over the footnotes */
+article.doc .player ~ .footnotes { margin-top: 1.2rem; }
 .player { display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; max-width: 27rem; margin: 2.2rem auto 0; font-size: 1rem; }
 .player audio[controls] { width: 100%; }
 .player button { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
@@ -394,7 +393,7 @@ main:has(> .player) + .colophon { margin-top: 0; }
 .player input::-moz-range-thumb { width: 1rem; height: 1rem; border: 0; border-radius: 50%; background: var(--ink); }
 .player button:focus-visible, .player input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .player-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.player-status { flex-basis: 100%; margin: .4rem 0 0; text-align: center; }
+.player .player-status { flex-basis: 100%; margin: .4rem 0 0; text-align: center; }
 .player-status:empty { display: none; }
 @media print { .player { display: none; } }
 

@@ -137,6 +137,18 @@ export default function (eleventyConfig) {
     return content.slice(0, start) + body + content.slice(end);
   });
 
+  // Site-wide rule (John, 2026-12-25): the play bar (src/_includes/player.njk) sits just
+  // above the line over the footnotes. A piece without footnotes keeps it at the very end.
+  // This runs after the footnotes are gathered.
+  eleventyConfig.addTransform("player-place", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const player = content.match(/<div class="player">[\s\S]*?<\/script>\n?/);
+    const notes = content.indexOf('<div class="footnotes">');
+    if (!player || notes === -1 || player.index < notes) return content;
+    const rest = content.slice(0, player.index) + content.slice(player.index + player[0].length);
+    return rest.slice(0, notes) + player[0] + rest.slice(notes);
+  });
+
   // All pieces, alphabetical by title (home page list)
   eleventyConfig.addCollection("pieces", (api) =>
     api.getFilteredByGlob("src/pieces/*.{md,html,njk}").sort((a, b) =>

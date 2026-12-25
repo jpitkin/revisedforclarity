@@ -1,5 +1,5 @@
-{#- Play bar at the end of the piece, after the footnotes and just above the line
-    over the citation, for a piece with a recording in src/_data/audio.json.
+{#- Play bar at the end of the piece, just above the line over the footnotes
+    (eleventy.config.js, "player-place", moves it there), for a piece with a recording in src/_data/audio.json.
     Nothing downloads until the reader presses play. Without JavaScript the
     browser's own audio controls show instead. #}
 {%- set recording = audio[page.fileSlug] %}

@@ -38,7 +38,7 @@ This writes `src/pieces/<slug>.html` with the Doc's own formatting: alignment (l
 
 ## Audio player
 
-Each piece with a recording in the podcast feed shows a play bar at its end, after the footnotes and just above the line over the citation. Once a new or re-recorded episode is in the feed, run `npm run audio` and commit `src/_data/audio.json`. A piece without a recording shows no player.
+Each piece with a recording in the podcast feed shows a play bar at its end, just above the line over the footnotes. Once a new or re-recorded episode is in the feed, run `npm run audio` and commit `src/_data/audio.json`. A piece without a recording shows no player.
 
 ## Edit a piece
 
