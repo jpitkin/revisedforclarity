@@ -137,7 +137,7 @@ export default function (eleventyConfig) {
     return content.slice(0, start) + body + content.slice(end);
   });
 
-  // Where a reader coming from the email picks the piece up again: /<slug>/#read-on.
+  // Where a reader who clicks "Read more of ..." in the Sunday email picks the piece up again: /<slug>/#read-on.
   // It is the last thing they read in the email (John, 2026-12-25), so the page opens a few
   // lines above the line between Part 1 and Part 2: at the last paragraph of Part 1, or, when
   // that is a closing question, at the paragraph before it (usually the restatement).
