@@ -1,0 +1,102 @@
+{#- A small share button beside the author's name under each opening quote. It opens a
+    row of links that send only that quote and its author, with the address of the piece.
+    The quotes are read from the page itself, so nothing is added to the piece's HTML
+    (the Sunday email and the recordings are made from that HTML). Without JavaScript
+    no button shows. A quote is one or more paragraphs from an opening quote mark
+    down to a line with the author's name and footnote number, above the first line. #}
+<script>
+(function () {
+  var url = {{ (site.url + page.url) | dump | safe }};
+  var title = {{ title | string | dump | safe }};
+  var article = document.querySelector("article.doc");
+  if (!article) return;
+  var line = article.querySelector("hr");
+  var OPEN = /^["\u201c]/;
+
+  function words(p) {
+    var copy = p.cloneNode(true);
+    copy.querySelectorAll("sup").forEach(function (n) { n.remove(); });
+    copy.querySelectorAll("br").forEach(function (n) { n.replaceWith("\n"); });
+    return copy.textContent.replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+  }
+  function read(by) {
+    var text = words(by);
+    var oneLine = text.match(/^(["\u201c][\s\S]*["\u201d])\s*(\u2014[^\u201d]+)$/); // quote and author in one paragraph
+    if (oneLine) return { text: oneLine[1], author: oneLine[2] };
+    if (!by.classList.contains("attribution")) return null;
+    var lines = [];
+    for (var p = by.previousElementSibling; p && p.tagName === "P"; p = p.previousElementSibling) {
+      var t = words(p);
+      if (t) lines.unshift(t);
+      if (OPEN.test(t)) return { text: lines.join("\n"), author: text.replace(/^[-\u2014]\s*/, "\u2014 ") };
+    }
+    return null;
+  }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+
+  article.querySelectorAll("p").forEach(function (by) {
+    if (!by.querySelector("sup.fnref")) return;
+    if (line && !(by.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+    var quote = read(by);
+    if (!quote) return;
+    var plain = quote.text + "\n" + quote.author;
+    var name = quote.author.replace(/^\u2014\s*/, "");
+    var mail = "mailto:?subject=" + encodeURIComponent("A quote from " + name) +
+      "&body=" + encodeURIComponent(plain + "\n\nFrom \u201c" + title + "\u201d\n" + url).replace(/%0A/g, "%0D%0A");
+    var sms = "sms:?&body=" + encodeURIComponent(plain + "\n" + url);
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "quote-share-button";
+    button.title = "Share this quote";
+    button.setAttribute("aria-label", "Share this quote by " + name);
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = icon("M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2");
+    by.append(button);
+
+    var row = document.createElement("div");
+    row.className = "quote-share";
+    row.hidden = true;
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Share this quote");
+    row.innerHTML = '<a href="' + esc(mail) + '">Email</a><a class="share-text" href="' + esc(sms) + '">Text</a>' +
+      '<button type="button" class="quote-copy" hidden><span role="status">Copy quote</span></button>' +
+      '<button type="button" class="quote-more" hidden>More</button>';
+    // Line the row up with the author's name
+    var look = getComputedStyle(by);
+    row.style.justifyContent = { center: "center", right: "flex-end", end: "flex-end" }[look.textAlign] || "flex-start";
+    row.style.marginLeft = by.style.marginLeft && "calc(" + look.marginLeft + " + " + look.textIndent + ")";
+    by.after(row);
+    button.addEventListener("click", function () {
+      row.hidden = !row.hidden;
+      button.setAttribute("aria-expanded", String(!row.hidden));
+    });
+
+    var copy = row.querySelector(".quote-copy");
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", function () {
+        var label = copy.querySelector("span");
+        var text = plain + "\n" + url;
+        // Where formatting is kept (an email, a document), the quote itself is the link.
+        var html = '<p><a href="' + url + '">' + esc(quote.text).replace(/\n/g, "<br>") + "</a><br>" + esc(quote.author) + "</p>";
+        var done = window.ClipboardItem
+          ? navigator.clipboard.write([new ClipboardItem({
+              "text/plain": new Blob([text], { type: "text/plain" }),
+              "text/html": new Blob([html], { type: "text/html" }) })])
+          : navigator.clipboard.writeText(text);
+        done.then(function () { label.textContent = "Copied"; }, function () { label.textContent = "Not copied"; });
+        setTimeout(function () { label.textContent = "Copy quote"; }, 2500);
+      });
+    }
+    var more = row.querySelector(".quote-more");
+    if (navigator.share) {
+      more.hidden = false;
+      more.addEventListener("click", function () {
+        navigator.share({ text: plain, url: url }).catch(function () {});
+      });
+    }
+  });
+})();
+</script>
