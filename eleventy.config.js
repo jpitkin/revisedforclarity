@@ -138,7 +138,7 @@ export default function (eleventyConfig) {
   });
 
   // The line between Part 1 and Part 2 can be linked to as /<slug>/#part-2.
-  // The "Read the rest of ..." link in the Sunday email uses it.
+  // Meant for the "Read the rest of ..." link in the Sunday email.
   eleventyConfig.addTransform("part-2-anchor", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     const start = content.indexOf('<article class="doc">');
