@@ -141,3 +141,6 @@
 /serve-before-you-know-why/
 /stay-young-grow-wise/
 /what-the-buyer-still-owes/
+/give-your-enthusiasm-a-job/
+/learn-it-anyway/
+/what-isnt-there-yet/
