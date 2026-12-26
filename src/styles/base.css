@@ -326,7 +326,7 @@ article.doc img { max-width: 100%; height: auto; vertical-align: middle; }
    Blank lines and paragraph spacing from the Doc that sit right next to the line are
    set aside here, so the gap doesn't depend on how each Doc happens to be spaced. */
 article.doc hr { margin: 1.4em 0; }
-#part-2 { scroll-margin-top: 1.2em; } /* a little room above the line when a link lands on it */
+#read-on { scroll-margin-top: 1.2em; } /* a little room above the text when the email link lands on it */
 /* blank lines in the run just before or just after the line */
 article.doc .blank:has(~ hr):not(:has(~ :not(.blank) ~ hr)),
 article.doc hr ~ .blank:not(hr ~ :not(.blank) ~ .blank) { display: none; }

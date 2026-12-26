@@ -137,15 +137,24 @@ export default function (eleventyConfig) {
     return content.slice(0, start) + body + content.slice(end);
   });
 
-  // The line between Part 1 and Part 2 can be linked to as /<slug>/#part-2.
-  // Meant for the "Read the rest of ..." link in the Sunday email.
-  eleventyConfig.addTransform("part-2-anchor", function (content) {
+  // Where a reader coming from the email picks the piece up again: /<slug>/#read-on.
+  // It is the last thing they read in the email (John, 2026-12-25), so the page opens a few
+  // lines above the line between Part 1 and Part 2: at the last paragraph of Part 1, or, when
+  // that is a closing question, at the paragraph before it (usually the restatement).
+  eleventyConfig.addTransform("read-on-anchor", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     const start = content.indexOf('<article class="doc">');
     if (start === -1) return content;
     const hr = content.indexOf("<hr", start);
     if (hr === -1 || hr > content.indexOf("</article>", start)) return content;
-    return content.slice(0, hr) + '<hr id="part-2"' + content.slice(hr + 3);
+    const paras = [...content.slice(start, hr).matchAll(P)].filter((m) => !/class="blank/.test(m[1]) && m[2].trim() !== "");
+    if (!paras.length) return content;
+    const isRestatement = (m) => /class="restatement/.test(m[1]);
+    let i = paras.length - 1;
+    if (i > 0 && /\?$/.test(paras[i][2].replace(/<[^>]+>/g, "").trim())) i--;
+    while (i > 0 && isRestatement(paras[i]) && isRestatement(paras[i - 1])) i--;
+    const at = start + paras[i].index + 2; // just after "<p"
+    return content.slice(0, at) + ' id="read-on"' + content.slice(at);
   });
 
   // Site-wide rule (John, 2026-12-25): the play bar (src/_includes/player.njk) sits just
