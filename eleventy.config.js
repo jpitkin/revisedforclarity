@@ -137,6 +137,17 @@ export default function (eleventyConfig) {
     return content.slice(0, start) + body + content.slice(end);
   });
 
+  // The line between Part 1 and Part 2 can be linked to as /<slug>/#part-2.
+  // The "Read the rest of ..." link in the Sunday email uses it.
+  eleventyConfig.addTransform("part-2-anchor", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const start = content.indexOf('<article class="doc">');
+    if (start === -1) return content;
+    const hr = content.indexOf("<hr", start);
+    if (hr === -1 || hr > content.indexOf("</article>", start)) return content;
+    return content.slice(0, hr) + '<hr id="part-2"' + content.slice(hr + 3);
+  });
+
   // Site-wide rule (John, 2026-12-25): the play bar (src/_includes/player.njk) sits just
   // above the line over the footnotes. A piece without footnotes keeps it at the very end.
   // This runs after the footnotes are gathered.
