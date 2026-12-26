@@ -146,3 +146,5 @@
 /what-isnt-there-yet/
 /found-and-made/
 /a-city-without-walls/
+/a-second-look-at-the-crowd/
+/a-thought-is-not-a-deed/
