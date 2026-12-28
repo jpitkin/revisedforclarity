@@ -1,0 +1,88 @@
+{#- Two quotes (or two texts) side by side: adjusts the widths of the columns so both end
+    at the same height, or as near to it as the words allow. The widths depend on the
+    reader's typeface and window, so they are worked out on the page itself. Phones stack
+    the columns, so nothing changes there. Without JavaScript the Doc's own widths stay.
+    Comes after quote-share.njk, because the share buttons take part in the line breaks. #}
+<script>
+(function () {
+  var MIN = 7; // narrowest column, in ems
+  var tables = [];
+  document.querySelectorAll("article.doc .doc-table").forEach(function (t) {
+    var cells = Array.prototype.filter.call(t.children, function (c) { return !c.classList.contains("gutter"); });
+    var count = t.style.gridTemplateColumns.trim().split(/\s+/).length;
+    if (cells.length === 2 && count <= 3) tables.push({ el: t, cells: cells, plain: count === 2, widths: t.style.gridTemplateColumns });
+  });
+  if (!tables.length) return;
+
+  // The height of a column's text, leaving out a row of share links that is open.
+  function height(cell) {
+    var h = cell.getBoundingClientRect().height;
+    cell.querySelectorAll(".quote-share:not([hidden])").forEach(function (row) { h -= row.getBoundingClientRect().height; });
+    return h;
+  }
+  function gapNow(t) {
+    return Math.abs(height(t.cells[0]) - height(t.cells[1]));
+  }
+  function authorLines(t) {
+    var out = [];
+    t.cells.forEach(function (c) {
+      c.querySelectorAll("p").forEach(function (p) {
+        if (/^\s*\u2014/.test(p.textContent)) out.push(p.getBoundingClientRect().height);
+      });
+    });
+    return out;
+  }
+  // A long word sticking out of its column. The share button may stand in the margin.
+  function sticksOut(cell) {
+    var edge = cell.getBoundingClientRect().right + 1;
+    return Array.prototype.some.call(cell.querySelectorAll("p"), function (p) {
+      var range = document.createRange(), button = p.querySelector(".quote-share-button");
+      range.selectNodeContents(p);
+      if (button) range.setEndBefore(button);
+      return range.getBoundingClientRect().right > edge;
+    });
+  }
+  function reset(t) {
+    t.el.style.gridTemplateColumns = t.widths;
+    t.el.style.columnGap = "";
+  }
+  function set(t, left, right, gap) {
+    t.el.style.gridTemplateColumns = t.plain ? left + "fr " + right + "fr" : left + "fr " + gap + "fr " + right + "fr";
+    if (t.plain) t.el.style.columnGap = gap + "px";
+  }
+  function even(t) {
+    reset(t);
+    var style = getComputedStyle(t.el);
+    if (style.display !== "grid") return; // stacked on a phone
+    var line = parseFloat(style.lineHeight) || 24, min = MIN * parseFloat(style.fontSize);
+    var all = t.el.clientWidth;
+    var gap = all - t.cells[0].getBoundingClientRect().width - t.cells[1].getBoundingClientRect().width;
+    var before = gapNow(t), authors = authorLines(t), best = null;
+    if (before < line / 4) return;
+    // Try every width, first with the usual space between the columns, then with a little less.
+    [1, .85, .7].forEach(function (part) {
+      if (best && best.diff < line / 4) return;
+      var g = gap * part, room = all - g;
+      for (var left = min; left <= room - min; left += 3) {
+        set(t, left, room - left, g);
+        var diff = gapNow(t), uneven = Math.abs(left - room / 2);
+        if (best && !(diff < best.diff - 3 || (diff < best.diff + 3 && uneven < best.uneven))) continue;
+        if (authorLines(t).some(function (h, i) { return h > authors[i] + 3; }) || t.cells.some(sticksOut)) continue;
+        best = { diff: diff, uneven: uneven, left: left, right: room - left, gap: g };
+      }
+    });
+    if (best && best.diff < before - 3) set(t, best.left, best.right, best.gap);
+    else reset(t);
+  }
+  function evenAll() { tables.forEach(even); }
+
+  evenAll();
+  var width = window.innerWidth, timer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(evenAll, 120);
+  });
+})();
+</script>
