@@ -47,6 +47,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/Already_Related.mp3",
     "seconds": 284
   },
+  "ask-someone-who-can": {
+    "url": "https://jpitkin.github.io/Test/episodes/Ask_Someone_Who_Can.mp3",
+    "seconds": 166
+  },
   "ask-why-before-why-not": {
     "url": "https://jpitkin.github.io/Test/episodes/Ask_Why_Before_Why_Not.mp3",
     "seconds": 296
@@ -99,6 +103,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/Circumstance_Doesnt_Decide_Your_Fate.mp3",
     "seconds": 257
   },
+  "content-but-not-finished": {
+    "url": "https://jpitkin.github.io/Test/episodes/Content_but_Not_Finished.mp3",
+    "seconds": 247
+  },
   "could-you-make-the-rolls": {
     "url": "https://jpitkin.github.io/Test/episodes/Could_You_Make_the_Rolls.mp3",
     "seconds": 243
@@ -119,6 +127,18 @@
     "url": "https://jpitkin.github.io/Test/episodes/Deserving_the_Honor.mp3",
     "seconds": 122
   },
+  "did-i-get-that-right": {
+    "url": "https://jpitkin.github.io/Test/episodes/Did_I_Get_That_Right.mp3",
+    "seconds": 315
+  },
+  "did-you-ask": {
+    "url": "https://jpitkin.github.io/Test/episodes/Did_You_Ask.mp3",
+    "seconds": 281
+  },
+  "dont-answer-for-them": {
+    "url": "https://jpitkin.github.io/Test/episodes/Dont_Answer_for_Them.mp3",
+    "seconds": 219
+  },
   "dont-dull-your-shine": {
     "url": "https://jpitkin.github.io/Test/episodes/Dont_Dull_Your_Shine.mp3",
     "seconds": 116
@@ -131,9 +151,17 @@
     "url": "https://jpitkin.github.io/Test/episodes/Each_Day_Is_Different.mp3",
     "seconds": 137
   },
+  "eat-and-sleep-first": {
+    "url": "https://jpitkin.github.io/Test/episodes/Eat_and_Sleep_First.mp3",
+    "seconds": 289
+  },
   "endure-it-well": {
     "url": "https://jpitkin.github.io/Test/episodes/Endure_It_Well.mp3",
     "seconds": 144
+  },
+  "even-robbers-want-peace": {
+    "url": "https://jpitkin.github.io/Test/episodes/Even_Robbers_Want_Peace.mp3",
+    "seconds": 209
   },
   "every-decision-you-make-is-about-who-you-are": {
     "url": "https://jpitkin.github.io/Test/episodes/Every_Decision_You_Make_Is_About_Who_You_Are.mp3",
@@ -207,6 +235,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/It_Is_Better_to_Conquer_Yourself.mp3",
     "seconds": 126
   },
+  "just-for-the-fun-of-it": {
+    "url": "https://jpitkin.github.io/Test/episodes/Just_for_the_Fun_of_It.mp3",
+    "seconds": 230
+  },
   "keep-driving-west": {
     "url": "https://jpitkin.github.io/Test/episodes/Keep_Driving_West.mp3",
     "seconds": 269
@@ -235,6 +267,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/Knowing_How_Little_You_Understand.mp3",
     "seconds": 126
   },
+  "laugh-in-the-mirror": {
+    "url": "https://jpitkin.github.io/Test/episodes/Laugh_in_the_Mirror.mp3",
+    "seconds": 218
+  },
   "learn-it-anyway": {
     "url": "https://jpitkin.github.io/Test/episodes/Learn_It_Anyway.mp3",
     "seconds": 236
@@ -251,6 +287,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/Leave_the_Bread_at_Home.mp3",
     "seconds": 269
   },
+  "leave-the-title-blank": {
+    "url": "https://jpitkin.github.io/Test/episodes/Leave_the_Title_Blank.mp3",
+    "seconds": 255
+  },
   "let-the-machine-help": {
     "url": "https://jpitkin.github.io/Test/episodes/Let_the_Machine_Help.mp3",
     "seconds": 191
@@ -262,6 +302,10 @@
   "live-with-your-own-choices": {
     "url": "https://jpitkin.github.io/Test/episodes/Live_With_Your_Own_Choices.mp3",
     "seconds": 151
+  },
+  "look-ahead-on-your-best-days": {
+    "url": "https://jpitkin.github.io/Test/episodes/Look_Ahead_on_Your_Best_Days.mp3",
+    "seconds": 252
   },
   "look-before-you-are-ready": {
     "url": "https://jpitkin.github.io/Test/episodes/Look_Before_You_Are_Ready.mp3",
@@ -297,6 +341,10 @@
   },
   "not-every-reason-is-an-excuse": {
     "url": "https://jpitkin.github.io/Test/episodes/Not_Every_Reason_Is_an_Excuse.mp3",
+    "seconds": 234
+  },
+  "not-everyone-needs-an-axe": {
+    "url": "https://jpitkin.github.io/Test/episodes/Not_Everyone_Needs_an_Axe.mp3",
     "seconds": 234
   },
   "one-word-at-the-right-time": {
@@ -426,6 +474,10 @@
   "the-art-of-leaving-things-undone": {
     "url": "https://jpitkin.github.io/Test/episodes/The_Art_of_Leaving_Things_Undone.mp3",
     "seconds": 166
+  },
+  "the-courage-to-say-youre-wrong": {
+    "url": "https://jpitkin.github.io/Test/episodes/The_Courage_to_Say_Youre_Wrong.mp3",
+    "seconds": 254
   },
   "the-creation-of-something-new": {
     "url": "https://jpitkin.github.io/Test/episodes/The_Creation_of_Something_New.mp3",
@@ -635,6 +687,10 @@
     "url": "https://jpitkin.github.io/Test/episodes/When_You_Follow_Your_Bliss.mp3",
     "seconds": 173
   },
+  "when-you-wish-out-loud": {
+    "url": "https://jpitkin.github.io/Test/episodes/When_You_Wish_Out_Loud.mp3",
+    "seconds": 266
+  },
   "where-does-the-road-lead": {
     "url": "https://jpitkin.github.io/Test/episodes/Where_Does_the_Road_Lead.mp3",
     "seconds": 255
@@ -650,6 +706,14 @@
   "who-checked-the-road": {
     "url": "https://jpitkin.github.io/Test/episodes/Who_Checked_the_Road.mp3",
     "seconds": 265
+  },
+  "who-decides-your-worth": {
+    "url": "https://jpitkin.github.io/Test/episodes/Who_Decides_Your_Worth.mp3",
+    "seconds": 230
+  },
+  "who-deserves-your-silence": {
+    "url": "https://jpitkin.github.io/Test/episodes/Who_Deserves_Your_Silence.mp3",
+    "seconds": 262
   },
   "whose-sacrifice": {
     "url": "https://jpitkin.github.io/Test/episodes/Whose_Sacrifice.mp3",
