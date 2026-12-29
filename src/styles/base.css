@@ -368,6 +368,7 @@ article.doc sup { font-size: 0.7em; line-height: 0; }
 
 /* Email sign-up on the home page */
 .signup { margin: 0 auto 2.2rem; max-width: 27rem; text-align: center; font-size: 1rem; }
+.share ~ .signup { margin: 1.8rem auto 0; } /* at the bottom of a piece, under the sharing links */
 .signup-title { display: block; margin-bottom: .6rem; }
 .signup-row { display: flex; gap: .5rem; }
 .signup input[type="email"], .signup button { font: inherit; padding: .45rem .7rem; border: 1px solid var(--ink); border-radius: 0; }
