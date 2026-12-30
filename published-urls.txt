@@ -217,3 +217,4 @@
 /when-everyone-is-looking/
 /you-are-the-one-nearby/
 /your-moment-may-look-like-trouble/
+/hope-covers-the-hook/
